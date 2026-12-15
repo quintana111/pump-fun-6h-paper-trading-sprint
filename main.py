@@ -12,8 +12,8 @@ Strategy, in brief:
 - Track every mint from its CreateEvent. A mint may be entered only while young
   (created within the last 30,000 slots) and rising (current price +6% to +60%
   above its first seen price), and only when its last 25 trades show strong
-  buy flow (at least 5 trades, buy volume at least 4x sell volume, at least one
-  single buy of 0.15 SOL or more). One entry per mint, ever; at most 5 new
+  buy flow (at least 5 trades, buy volume at least 24x sell volume, at least one
+  single buy of 0.30 SOL or more). One entry per mint, ever; at most 5 new
   entries per batch; no new entries after first slot + 90,000.
 - Size: 0.40 SOL per entry, capped at 1% of the mint's real reserves
   (``state.max_buy_lamports``), minimum meaningful buy 0.02 SOL.
@@ -45,12 +45,12 @@ LAMPORTS_PER_SOL = makefun_bot.LAMPORTS_PER_SOL
 # --- Strategy constants (all in lamports / slots / fractions) -----------------
 TARGET_BUY_LAMPORTS = 400_000_000          # 0.40 SOL per entry / per pyramid add
 MIN_BUY_LAMPORTS = 20_000_000             # 0.02 SOL minimum meaningful buy
-MIN_SINGLE_BUY_LAMPORTS = 150_000_000     # 0.15 SOL single buy in the flow gate
+MIN_SINGLE_BUY_LAMPORTS = 300_000_000     # 0.30 SOL single buy in the flow gate
 YOUNG_SLOTS = 30_000                      # entry window after a mint is created
 ENTRY_CUTOFF_SLOTS = 90_000               # no new entries after first slot + this
 FLOW_WINDOW_TRADES = 25                   # recent trades examined for flow
 MIN_FLOW_TRADES = 5                       # minimum trades in that window
-MIN_BUY_SELL_RATIO = 4.0                  # buy volume must be >= 4x sell volume
+MIN_BUY_SELL_RATIO = 24.0                 # buy volume must be >= 24x sell volume
 MIN_RISE = 1.06                           # price must be >= +6% over first seen
 MAX_RISE = 1.60                           # ... and <= +60% over first seen
 PYRAMID_MIN_PNL = 0.10                    # pyramid only while PnL >= +10%
@@ -328,7 +328,7 @@ def on_batch(state, batch):
         if rise < MIN_RISE or rise > MAX_RISE:
             continue
         # Recent flow over the last 25 trades: at least 5 trades, buy volume
-        # at least 4x sell volume, and at least one single buy of 0.15 SOL.
+        # at least 24x sell volume, and at least one single buy of 0.30 SOL.
         count, buy_vol, sell_vol, biggest_buy = _flow(tape["trades"])
         if count < MIN_FLOW_TRADES:
             continue

@@ -29,8 +29,8 @@ owns that wire protocol; `main.py` only decides the orders.
   only while young (created within the last 30,000 slots) and rising: its
   current price is at least +6% and at most +60% above its first seen price.
   The entry gate looks at the mint's last 25 trades and requires at least
-  5 trades, buy volume at least 4x sell volume, and at least one single buy of
-  0.15 SOL or more. One entry per mint, ever; at most 5 new entries per batch;
+  5 trades, buy volume at least 24x sell volume, and at least one single buy of
+  0.30 SOL or more. One entry per mint, ever; at most 5 new entries per batch;
   no new entries after first slot + 90,000.
 - **Size.** 0.40 SOL per entry, capped at 1% of the mint's real reserves
   (`state.max_buy_lamports`), with a 0.02 SOL minimum meaningful buy — a mint
